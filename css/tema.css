@@ -1,0 +1,47 @@
+/* Fonte unica per il tema. Titoli grandi: verde brand; testi piccoli: green-dark. */
+:root {
+  --ink: #151714;
+  --muted: #555c53;
+  --paper: #fff;
+  --surface: #f3f4f1;
+  --green: #6aa343;
+  --green-light: #75b55b;
+  --green-dark: #31552a;
+  --green-tint: #d4e9be;
+  --glow: #d9f0b6;
+  --radius: 40px;
+  --radius-card: 28px;
+  --glass: rgba(245, 246, 242, 0.58);
+  --glass-green: rgba(190, 219, 160, 0.65);
+}
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(108%);
+  backdrop-filter: blur(22px) saturate(108%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 5px 18px rgba(30, 46, 21, 0.035);
+}
+.glass--green {
+  background: var(--glass-green);
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass {
+    background: rgba(239, 242, 235, 0.94);
+  }
+  .glass--green {
+    background: #c6dfa9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
