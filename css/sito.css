@@ -273,13 +273,12 @@ main {
   line-height: 1.13;
   letter-spacing: -0.04em;
 }
-.hero-desktop-pill {
+.hero-image-pill {
   position: absolute;
   right: 30px;
   top: 210px;
   z-index: 4;
 }
-.hero-mobile-photo,
 .mobile-hero-actions {
   display: none;
 }
@@ -297,7 +296,7 @@ main {
   max-width: 800px;
 }
 .services {
-  min-height: 850px;
+  min-height: 805px;
   padding-top: 70px;
   background: #f7f8f5;
 }
@@ -329,8 +328,8 @@ main {
 }
 .card-fan {
   position: relative;
-  height: 455px;
-  margin-top: 38px;
+  height: 410px;
+  margin-top: 18px;
   touch-action: pan-y;
 }
 .treatment {
@@ -400,7 +399,7 @@ main {
   text-align: center;
   position: relative;
   z-index: 10;
-  margin-top: 13px;
+  margin-top: 22px;
   padding-bottom: 24px;
 }
 .count {
@@ -476,7 +475,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 85px;
-  margin-left: -55px;
+  margin-left: 0;
   padding-top: 70px;
 }
 .implant-notes article {
@@ -525,7 +524,7 @@ main {
   min-width: 0;
   background: #e2e8da;
 }
-.person > img {
+.profile-link > img {
   height: 525px;
   object-fit: cover;
   object-position: 50% 18%;
@@ -548,6 +547,21 @@ main {
 .person-info .text-link {
   font-size: 12px;
 }
+.profile-link {
+  display: block;
+}
+.person:has(.profile-link:focus-visible) {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .person {
+    transition: scale 240ms ease;
+  }
+  .person:hover {
+    scale: 1.035;
+  }
+}
 .person-info small {
   display: block;
   font-size: 10px;
@@ -563,7 +577,7 @@ main {
   grid-template-columns: 1fr 1.1fr;
   gap: 36px;
   align-items: center;
-  min-height: 420px;
+  padding-block: 30px;
 }
 .visit-intro h2 {
   font-size: 66px;
@@ -579,8 +593,7 @@ main {
   height: 360px;
   object-fit: cover;
   object-position: 75% 50%;
-  border-radius: 0 0 32px 32px;
-  align-self: start;
+  border-radius: 32px;
 }
 .visit-steps {
   list-style: none;
@@ -722,16 +735,13 @@ footer a {
   }
   .technology {
     padding: 60px 42px;
-    grid-template-columns: 1fr 1fr 0.35fr;
+    grid-template-columns: 1fr 1fr minmax(182px, 0.45fr);
   }
   .technology-copy h2 {
     font-size: 50px;
   }
   .technology-visual {
-    width: 580px;
-  }
-  .implant-notes {
-    margin-left: -55px;
+    width: min(580px, calc(100% + 150px));
   }
   .team .section-heading h2 {
     font-size: 50px;
@@ -761,7 +771,7 @@ footer a {
   .benefits {
     font-size: 14px;
   }
-  .hero-desktop-pill {
+  .hero-image-pill {
     right: 20px;
     top: 180px;
     font-size: 14px;
@@ -872,9 +882,6 @@ footer a {
     flex-direction: column;
     background: #eef0eb;
   }
-  .hero-background {
-    display: none;
-  }
   .hero-copy {
     padding: 32px 20px 0;
     width: auto;
@@ -891,38 +898,15 @@ footer a {
     font-size: 17px;
   }
   .hero-actions,
-  .benefits,
-  .hero-desktop-pill {
+  .benefits {
     display: none;
-  }
-  .hero-mobile-photo {
-    display: block;
-    position: relative;
-    margin-top: 24px;
-    height: 390px;
-    overflow: hidden;
-  }
-  .hero-mobile-photo > img {
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 17%;
-  }
-  .hero-mobile-photo .path-pill {
-    position: absolute;
-    right: 12px;
-    bottom: 32px;
-    font-size: 14px;
-    padding: 17px 19px;
   }
   .mobile-hero-actions {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 0 16px 26px;
-    position: relative;
-    z-index: 4;
-    margin-top: -10px;
+    padding: 12px 16px 26px;
   }
   .mobile-hero-actions .button {
     width: 100%;
@@ -960,8 +944,8 @@ footer a {
     height: 42px;
   }
   .card-fan {
-    height: 390px;
-    margin-top: 30px;
+    height: 365px;
+    margin-top: 17px;
   }
   .treatment {
     width: 246px;
@@ -1075,7 +1059,7 @@ footer a {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .person > img {
+  .profile-link > img {
     height: 445px;
   }
   .person-info {
@@ -1103,9 +1087,8 @@ footer a {
     display: flex;
     flex-direction: column;
     gap: 26px;
-    min-height: 0;
     align-items: stretch;
-    padding-top: 40px;
+    padding: 40px 0 0;
   }
   .visit-intro h2 {
     font-size: 43px;
@@ -1118,7 +1101,7 @@ footer a {
     font-size: 16px;
   }
   .visit-intro > img {
-    height: 230px;
+    height: clamp(195px, 63vw, 340px);
     border-radius: 22px;
     object-position: 75% center;
     align-self: auto;
@@ -1329,19 +1312,21 @@ html {
     position: relative;
     inset: auto;
     order: 1;
-    height: 390px;
+    aspect-ratio: 0.97;
+    max-height: 570px;
     margin-top: 24px;
   }
   .hero-background img {
-    object-position: 50% 17%;
+    height: 132%;
+    object-position: 92% top;
+    translate: none;
   }
-  .hero-desktop-pill {
+  .hero-image-pill {
     display: block;
     right: 12px;
-    top: auto;
-    bottom: 135px;
-    font-size: 14px;
-    padding: 17px 19px;
+    top: 65%;
+    font-size: clamp(13px, 4vw, 18px);
+    padding: 12px 19px;
   }
   .mobile-hero-actions {
     order: 2;
@@ -1361,7 +1346,7 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   .header,
   .hero-copy > *,
-  .hero-desktop-pill {
+  .hero-image-pill {
     animation: enter 0.75s ease-out backwards;
   }
   .hero-copy h1 {
@@ -1371,7 +1356,7 @@ html {
     animation-delay: 0.2s;
   }
   .hero-actions,
-  .hero-desktop-pill {
+  .hero-image-pill {
     animation-delay: 0.3s;
   }
   .mobile-nav:not([hidden]) {
@@ -1401,5 +1386,76 @@ html {
 
   .contact-panel h2 {
     font-size: 29px;
+  }
+}
+
+.profile-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(28px, 5vw, 76px);
+  background: var(--surface);
+}
+
+.profile-back {
+  display: inline-block;
+  margin-bottom: 36px;
+}
+
+.profile-copy .eyebrow {
+  color: var(--green-dark);
+  margin-bottom: 16px;
+}
+
+.profile-copy h1 {
+  font-size: clamp(37px, 5.4vw, 84px);
+  text-transform: uppercase;
+}
+
+.profile-role {
+  margin: 16px 0 24px;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.profile-copy .button {
+  margin-top: 28px;
+  max-width: 100%;
+  gap: 14px;
+  padding-inline: 16px;
+  font-size: 14px;
+}
+
+.profile-portrait {
+  position: relative;
+  margin: 0;
+}
+
+.profile-portrait img {
+  height: clamp(380px, 43vw, 590px);
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 28px;
+}
+
+.profile-portrait figcaption {
+  position: absolute;
+  inset: auto 12px 12px;
+  border-radius: 16px;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .profile-portrait img {
+    height: clamp(300px, 95vw, 480px);
   }
 }

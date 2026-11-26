@@ -22,21 +22,6 @@ const details = {
     "Un percorso dedicato alla cura della parte interna del dente, quando indicato dalla valutazione odontoiatrica.",
   ],
 };
-qsa(".profile-open").forEach(
-  (b) =>
-    (b.onclick = () =>
-      b.dataset.profile === "antonio"
-        ? showDetail(
-            "IL PROFESSIONISTA",
-            "DOTT. ANTONIO AIELLO",
-            "Il dottor Antonio Aiello si occupa di odontoiatria e protesi dentaria. Lo studio si trova a Rossano, in Via Torre Pisani, 31.",
-          )
-        : showDetail(
-            "LA PROFESSIONISTA",
-            "DOTT.SSA IVANA COSTA",
-            "La dottoressa Ivana Costa si occupa di ortodonzia all’interno dello Studio Dentistico Aiello e Costa a Rossano.",
-          )),
-);
 
 const cards = qsa(".treatment");
 const fan = qs(".card-fan");

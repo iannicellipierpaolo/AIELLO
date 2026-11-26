@@ -87,17 +87,7 @@
         class="section hero"
         aria-labelledby="hero-title"
       >
-        <picture class="hero-background"
-          ><source
-            media="(max-width: 768px)"
-            srcset="
-              assets/foto/02-professionista-uomo-640.webp   640w,
-              assets/foto/02-professionista-uomo-960.webp   960w,
-              assets/foto/02-professionista-uomo-1024.webp 1024w
-            "
-            sizes="100vw"
-            width="1024"
-            height="1536" />
+        <div class="hero-background">
           <img
             src="assets/foto/01-hero-dentista-studio-1536.webp"
             alt="Professionista in divisa verde in uno studio luminoso; immagine illustrativa"
@@ -109,8 +99,12 @@
               assets/foto/01-hero-dentista-studio-960.webp   960w,
               assets/foto/01-hero-dentista-studio-1536.webp 1536w
             "
-            sizes="(max-width: 1400px) 100vw, 1400px"
-        /></picture>
+            sizes="(max-width: 768px) 200vw, (max-width: 1400px) 100vw, 1400px"
+          />
+          <span class="path-pill glass hero-image-pill">
+            Un percorso<br />su misura
+          </span>
+        </div>
         <div class="hero-copy">
           <p class="eyebrow">STUDIO ODONTOIATRICO · ROSSANO</p>
           <h1 id="hero-title">
@@ -162,10 +156,6 @@
             >
           </div>
         </div>
-
-        <span class="path-pill glass hero-desktop-pill"
-          >Un percorso<br />su misura</span
-        >
         <div class="mobile-hero-actions">
           <a
             class="button glass glass--green"
@@ -398,54 +388,64 @@
         </div>
         <div class="team-grid">
           <article class="person">
-            <img
-              src="assets/foto/02-professionista-uomo-1024.webp"
-              alt="Immagine illustrativa di un professionista; non ritrae Antonio Aiello"
-              loading="lazy"
-              width="1024"
-              height="1536"
-              srcset="
-                assets/foto/02-professionista-uomo-640.webp   640w,
-                assets/foto/02-professionista-uomo-960.webp   960w,
-                assets/foto/02-professionista-uomo-1024.webp 1024w
-              "
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <div class="person-info glass">
-              <h3>DOTT. ANTONIO AIELLO</h3>
-              <p>Odontoiatria e protesi dentaria</p>
-              <button
-                class="text-link profile-open"
-                data-profile="antonio"
-              >
-                Conosci il professionista ↗</button
-              ><small>Immagine illustrativa</small>
-            </div>
+            <a
+              class="profile-link"
+              href="professionisti/antonio-aiello.html"
+              aria-labelledby="nome-antonio-aiello link-antonio-aiello"
+            >
+              <img
+                src="assets/foto/02-professionista-uomo-1024.webp"
+                alt="Immagine illustrativa di un professionista; non ritrae Antonio Aiello"
+                loading="lazy"
+                width="1024"
+                height="1536"
+                srcset="
+                  assets/foto/02-professionista-uomo-640.webp   640w,
+                  assets/foto/02-professionista-uomo-960.webp   960w,
+                  assets/foto/02-professionista-uomo-1024.webp 1024w
+                "
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div class="person-info glass">
+                <h3 id="nome-antonio-aiello">DOTT. ANTONIO AIELLO</h3>
+                <p>Odontoiatria e protesi dentaria</p>
+                <span
+                  class="text-link"
+                  id="link-antonio-aiello"
+                  >Conosci il professionista ↗</span
+                ><small>Immagine illustrativa</small>
+              </div>
+            </a>
           </article>
           <article class="person">
-            <img
-              src="assets/foto/03-professionista-donna-1024.webp"
-              alt="Immagine illustrativa di una professionista; non ritrae Ivana Costa"
-              loading="lazy"
-              width="1024"
-              height="1536"
-              srcset="
-                assets/foto/03-professionista-donna-640.webp   640w,
-                assets/foto/03-professionista-donna-960.webp   960w,
-                assets/foto/03-professionista-donna-1024.webp 1024w
-              "
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <div class="person-info glass">
-              <h3>DOTT.SSA IVANA COSTA</h3>
-              <p>Ortodonzia</p>
-              <button
-                class="text-link profile-open"
-                data-profile="ivana"
-              >
-                Conosci la professionista ↗</button
-              ><small>Immagine illustrativa</small>
-            </div>
+            <a
+              class="profile-link"
+              href="professionisti/ivana-costa.html"
+              aria-labelledby="nome-ivana-costa link-ivana-costa"
+            >
+              <img
+                src="assets/foto/03-professionista-donna-1024.webp"
+                alt="Immagine illustrativa di una professionista; non ritrae Ivana Costa"
+                loading="lazy"
+                width="1024"
+                height="1536"
+                srcset="
+                  assets/foto/03-professionista-donna-640.webp   640w,
+                  assets/foto/03-professionista-donna-960.webp   960w,
+                  assets/foto/03-professionista-donna-1024.webp 1024w
+                "
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div class="person-info glass">
+                <h3 id="nome-ivana-costa">DOTT.SSA IVANA COSTA</h3>
+                <p>Ortodonzia</p>
+                <span
+                  class="text-link"
+                  id="link-ivana-costa"
+                  >Conosci la professionista ↗</span
+                ><small>Immagine illustrativa</small>
+              </div>
+            </a>
           </article>
         </div>
       </section>
