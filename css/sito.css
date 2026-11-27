@@ -426,7 +426,7 @@ main {
   min-height: 800px;
   padding: 72px 60px;
   display: grid;
-  grid-template-columns: 1.05fr 1.1fr 0.5fr;
+  grid-template-columns: 1.05fr 1.1fr minmax(200px, 0.5fr);
   gap: 18px;
   align-items: center;
 }
@@ -464,10 +464,50 @@ main {
   height: 650px;
   top: 20%;
 }
-.technology-visual .jaw {
+.implant-figure {
   position: relative;
   z-index: 1;
+}
+.implant-figure img {
+  display: block;
   width: 100%;
+  height: auto;
+}
+.implant-number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  aspect-ratio: 1;
+  flex: none;
+  background: var(--green-dark);
+  color: var(--paper);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.implant-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.implant-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(24px, 3.2vw, 34px);
+  border: 2px solid var(--paper);
+}
+.implant-marker--crown {
+  left: 80.5%;
+  top: 15.5%;
+}
+.implant-marker--connection {
+  left: 74.6%;
+  top: 36.3%;
+}
+.implant-marker--implant {
+  left: 74.6%;
+  top: 65.9%;
 }
 .implant-notes {
   position: relative;
@@ -483,16 +523,9 @@ main {
   align-items: flex-start;
   gap: 10px;
 }
-.implant-notes article > span {
-  width: 10px;
-  height: 10px;
-  background: var(--green);
-  border-radius: 50%;
-  margin-top: 5px;
-  flex: none;
-}
 .implant-notes h3 {
-  font-size: 16px;
+  padding-top: 5px;
+  font-size: 15px;
 }
 .implant-notes p {
   font-size: 13px;
@@ -735,7 +768,7 @@ footer a {
   }
   .technology {
     padding: 60px 42px;
-    grid-template-columns: 1fr 1fr minmax(182px, 0.45fr);
+    grid-template-columns: 1fr 1fr minmax(200px, 0.45fr);
   }
   .technology-copy h2 {
     font-size: 50px;
@@ -1275,7 +1308,7 @@ html {
   overflow: hidden;
 }
 .hero-background img,
-.jaw {
+.implant-figure {
   translate: 0 var(--drift, 0px);
 }
 .mobile-nav {
@@ -1315,6 +1348,7 @@ html {
     aspect-ratio: 0.97;
     max-height: 570px;
     margin-top: 24px;
+    border-radius: 22px;
   }
   .hero-background img {
     height: 132%;
@@ -1324,7 +1358,7 @@ html {
   .hero-image-pill {
     display: block;
     right: 12px;
-    top: 65%;
+    top: 50%;
     font-size: clamp(13px, 4vw, 18px);
     padding: 12px 19px;
   }
